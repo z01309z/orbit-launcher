@@ -25,24 +25,24 @@ def run(cmd):
     proc = subprocess.run(cmd, cwd=str(ROOT))
     if proc.returncode != 0:
         print()
-        print("[X] A command failed, build stopped. Read the lines above.")
+        print("A command failed, build stopped. Read the lines above.")
         sys.exit(1)
 
 def slim_onedir(app_dir: Path) -> None:
     if os.environ.get("ORBIT_KEEP_SOFTGL") == "1":
-        print("[*] ORBIT_KEEP_SOFTGL=1 - keeping opengl32sw.dll")
+        print(" ORBIT_KEEP_SOFTGL=1 - keeping opengl32sw.dll")
     else:
         for dll in app_dir.rglob("opengl32sw.dll"):
             with_context = suppress_unlink(dll)
             if with_context:
-                print(f"[-] stripped {dll.relative_to(app_dir)} "
+                print(f"stripped {dll.relative_to(app_dir)} "
                       "(software-OpenGL fallback, ~20 MB)")
     for qm_root in app_dir.rglob("translations"):
         if "PySide6" not in str(qm_root) and "Qt" not in str(qm_root):
             continue
         if qm_root.is_dir():
             shutil.rmtree(qm_root, ignore_errors=True)
-            print(f"[-] stripped {qm_root.relative_to(app_dir)}/ "
+            print(f"stripped {qm_root.relative_to(app_dir)}/ "
                   "(Qt translations, English-only app)")
     for qml_dir in app_dir.rglob("qml"):
         if qml_dir.is_dir() and "PySide6" in str(qml_dir):
@@ -78,21 +78,21 @@ def find_iscc() -> str | None:
 
 def build_installer(version: str) -> None:
     if not (ROOT / "installer.iss").is_file():
-        print("[!] installer.iss is missing - skipping the installer")
+        print(" installer.iss is missing - skipping the installer")
         return
     if os.name != "nt":
-        print("[!] Installer needs Windows - skipped (portable ZIP is ready)")
+        print(" Installer needs Windows - skipped (portable ZIP is ready)")
         return
     iscc = find_iscc()
     if iscc is None:
         print()
-        print("[!] Inno Setup not found (ISCC.exe) - the Setup EXE was skipped.")
-        print("    The portable ZIP is still ready to share.")
-        print("    To also get a real installer (shortcuts + uninstaller, so the")
-        print("    app stays even if the downloaded file is deleted):")
-        print("      1. Install Inno Setup: https://jrsoftware.org/isdl.php")
-        print("      2. Run: python build.py   (it is detected automatically)")
-        print("    (or set ORBIT_ISCC to the full path of ISCC.exe)")
+        print("Inno Setup not found (ISCC.exe) - the Setup EXE was skipped.")
+        print(" The portable ZIP is still ready to share.")
+        print(" To also get a real installer (shortcuts + uninstaller, so the")
+        print( app stays even if the downloaded file is deleted):")
+        print("  1. Install Inno Setup: https://jrsoftware.org/isdl.php")
+        print("  2. Run: python build.py   (it is detected automatically)")
+        print(" (or set ORBIT_ISCC to the full path of ISCC.exe)")
         return
     print("[*] Building the Windows installer ...")
     run([iscc, f"/DAPP_VERSION={version}", "installer.iss"])
@@ -177,7 +177,7 @@ def main():
             print("[X] Build finished but the EXE was not found in dist/.")
             sys.exit(1)
         print()
-        print(f"[OK] Single-file build: dist/{APP_NAME}.exe "
+        print(f" Single-file build: dist/{APP_NAME}.exe "
               f"({exe.stat().st_size // (1024 * 1024)} MB)")
         print("     Onefile apps unpack themselves to %TEMP% on every")
         print("     start - that is why the folder build starts faster.")
