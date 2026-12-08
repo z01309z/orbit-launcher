@@ -168,7 +168,7 @@ def main():
 
     cmd.append("main.py")
 
-    print("[*] Building ... this takes a few minutes, please wait.")
+    print(" Building ... this takes a few minutes, please wait.")
     run(cmd)
 
     if onefile:
@@ -207,7 +207,7 @@ def main():
             build_installer(version)
 
     print()
-    print("Upload the ZIP and the Setup EXE to a GitHub Release.")
+    print("Upload the ZIP and the Setup EXE to a GitHub if u wanna ")
     try:
         input("\nPress Enter to close...")
     except EOFError:
